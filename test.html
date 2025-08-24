@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fus1on Racing - STEM Racing Legacy Team</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Updated brand colors to exact specifications and added Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Verdana:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#012169",
+              secondary: "#EAAA00",
+              background: "#FFFFFF",
+              foreground: "#000000",
+              muted: {
+                DEFAULT: "#f1f5f9",
+                foreground: "#64748b",
+              },
+              border: "#e2e8f0",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Updated font families to use Raleway and Verdana */
+      .font-heading {
+        font-family: "Raleway", sans-serif;
+        font-weight: 600;
+      }
+      body {
+        font-family: "Verdana", sans-serif;
+      }
+      .gradient-bg {
+        background: linear-gradient(
+          135deg,
+          rgba(1, 33, 105, 0.05) 0%,
+          rgba(255, 255, 255, 1) 50%,
+          rgba(234, 170, 0, 0.05) 100%
+        );
+      }
+      .card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+      }
+      .card:hover {
+        border-color: rgba(1, 33, 105, 0.2);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      .btn-primary {
+        background-color: #012169;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.375rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+      .btn-primary:hover {
+        background-color: rgba(1, 33, 105, 0.9);
+      }
+      .btn-secondary {
+        background-color: #eaaa00;
+        color: #000;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.375rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+      .btn-secondary:hover {
+        background-color: rgba(234, 170, 0, 0.9);
+      }
+      .btn-outline {
+        border: 1px solid #012169;
+        color: #012169;
+        background: transparent;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.375rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+      .btn-outline:hover {
+        background-color: rgba(1, 33, 105, 0.1);
+      }
+      .badge {
+        background-color: rgba(234, 170, 0, 0.1);
+        color: #000;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        border: 1px solid rgba(234, 170, 0, 0.2);
+      }
+      .social-icon {
+        width: 1.25rem;
+        height: 1.25rem;
+        fill: currentColor;
+      }
+      .nav-sticky {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #e2e8f0;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-white">
+    <!-- Navigation -->
+    <nav class="nav-sticky">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center space-x-2">
+            <div
+              class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <span class="font-heading font-bold text-xl text-black"
+              >fus1on racing</span
+            >
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="#about"
+              class="text-gray-600 hover:text-black transition-colors"
+              >About</a
+            >
+            <a
+              href="#history"
+              class="text-gray-600 hover:text-black transition-colors"
+              >History</a
+            >
+            <a
+              href="#team"
+              class="text-gray-600 hover:text-black transition-colors"
+              >Team</a
+            >
+            <a
+              href="#sponsors"
+              class="text-gray-600 hover:text-black transition-colors"
+              >Sponsors</a
+            >
+            <a
+              href="#social"
+              class="text-gray-600 hover:text-black transition-colors"
+              >Social</a
+            >
+            <a
+              href="#contact"
+              class="text-gray-600 hover:text-black transition-colors"
+              >Contact</a
+            >
+          </div>
+          <a href="#sponsors" class="btn-secondary">Become a Sponsor</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative py-20 lg:py-32 overflow-hidden gradient-bg">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-4xl mx-auto text-center">
+          <span class="badge mb-6">STEM Racing Legacy Team</span>
+          <h1
+            class="font-heading font-bold text-4xl md:text-6xl lg:text-7xl text-black mb-6"
+          >
+            Pioneering the Future of
+            <span class="text-primary">STEM Innovation</span>
+          </h1>
+          <p
+            class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed"
+          >
+            Fus1on Racing has established itself as a powerhouse in STEM
+            education through competitive racing. With 12 dedicated team
+            members, we've built a legacy of innovation, technical excellence,
+            and inspiring the next generation of engineers.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#history" class="btn-primary">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M7 4V2C7 1.45 7.45 1 8 1S9 1.45 9 2V4H15V2C15 1.45 15.45 1 16 1S17 1.45 17 2V4H19C20.1 4 21 4.9 21 6V20C21 21.1 20.1 22 19 22H5C3.9 22 3 21.1 3 20V6C3 4.9 3.9 4 5 4H7ZM5 10V20H19V10H5ZM12 17L7 12L8.41 10.59L12 14.17L15.59 10.59L17 12L12 17Z"
+                />
+              </svg>
+              View Our Legacy
+            </a>
+            <a href="#team" class="btn-outline">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M16 4C18.2 4 20 5.8 20 8S18.2 12 16 12 12 10.2 12 8 13.8 4 16 4M16 14C20.4 14 24 15.8 24 18V20H8V18C8 15.8 11.6 14 16 14M8 4C10.2 4 12 5.8 12 8S10.2 12 8 12 4 10.2 4 8 5.8 4 8 4M8 14C12.4 14 16 15.8 16 18V20H0V18C0 15.8 3.6 14 8 14Z"
+                />
+              </svg>
+              Meet Our Team
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <h2
+            class="font-heading font-bold text-3xl md:text-4xl text-black mb-6"
+          >
+            Engineered for Excellence
+          </h2>
+          <p class="text-lg text-gray-600 leading-relaxed">
+            We're not just a racing team – we're innovators, problem-solvers,
+            and future leaders in STEM. Our mission has been to demonstrate that
+            education and competition can drive real-world technological
+            advancement, inspiring countless students along the way.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="card">
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-primary"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-heading text-xl mb-4">Precision Engineering</h3>
+              <p class="text-gray-600 text-center">
+                Every component was meticulously designed and tested using
+                advanced CAD software, 3D printing, and simulation tools to
+                achieve optimal performance.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-secondary"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M9 21C5.69 21 3 18.31 3 15S5.69 9 9 9C10.66 9 12.14 9.69 13.22 10.78L12 12L16.5 16.5L21 12L19.78 10.78C18.69 9.69 17.21 9 15.5 9C11.91 9 9 11.91 9 15.5S11.91 22 15.5 22C17.21 22 18.69 21.31 19.78 20.22L21 21.5C19.14 23.36 16.66 24.5 13.89 24.5C10.25 24.5 7.11 22.64 5.61 19.78C4.11 16.92 4.61 13.58 6.89 11.31C9.17 9.03 12.51 8.53 15.37 10.03C18.23 11.53 20.09 14.67 20.09 18.31C20.09 21.95 17.23 25.09 13.59 25.09C9.95 25.09 6.81 22.23 6.81 18.59S9.67 12.09 13.31 12.09C14.92 12.09 16.4 12.78 17.47 13.85L16.25 15.07C15.58 14.4 14.66 14 13.65 14C11.46 14 9.69 15.77 9.69 17.96S11.46 21.92 13.65 21.92C15.84 21.92 17.61 20.15 17.61 17.96C17.61 16.95 17.21 16.03 16.54 15.36L15.32 16.58C15.99 17.25 16.39 18.17 16.39 19.18C16.39 21.37 14.62 23.14 12.43 23.14S8.47 21.37 8.47 19.18 10.24 15.22 12.43 15.22C13.44 15.22 14.36 15.62 15.03 16.29L16.25 15.07C15.18 14 14.2 13.31 12.59 13.31C9.95 13.31 7.81 15.45 7.81 18.09S9.95 22.87 12.59 22.87C15.23 22.87 17.37 20.73 17.37 18.09C17.37 15.45 15.23 13.31 12.59 13.31Z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-heading text-xl mb-4">Innovation Legacy</h3>
+              <p class="text-gray-600 text-center">
+                We pushed technological boundaries with cutting-edge materials,
+                advanced sensors, custom control systems, and pioneering design
+                solutions.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="text-center">
+              <div
+                class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-primary"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M7 4V2C7 1.45 7.45 1 8 1S9 1.45 9 2V4H15V2C15 1.45 15.45 1 16 1S17 1.45 17 2V4H19C20.1 4 21 4.9 21 6V20C21 21.1 20.1 22 19 22H5C3.9 22 3 21.1 3 20V6C3 4.9 3.9 4 5 4H7ZM5 10V20H19V10H5ZM12 17L7 12L8.41 10.59L12 14.17L15.59 10.59L17 12L12 17Z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-heading text-xl mb-4">Proven Excellence</h3>
+              <p class="text-gray-600 text-center">
+                Our track record includes multiple championship wins, technical
+                innovation awards, and recognition as leaders in STEM education.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competition History Section -->
+    <section id="history" class="py-20">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <h2
+            class="font-heading font-bold text-3xl md:text-4xl text-black mb-6"
+          >
+            Our Competition Legacy
+          </h2>
+          <p class="text-lg text-gray-600">
+            Throughout our competitive journey, we've participated in
+            prestigious STEM racing events, earning recognition for both
+            performance and innovation. While competitions are no longer held,
+            our achievements continue to inspire.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="badge">Champion</span>
+              <svg
+                class="w-4 h-4 text-primary"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 4V2C7 1.45 7.45 1 8 1S9 1.45 9 2V4H15V2C15 1.45 15.45 1 16 1S17 1.45 17 2V4H19C20.1 4 21 4.9 21 6V20C21 21.1 20.1 22 19 22H5C3.9 22 3 21.1 3 20V6C3 4.9 3.9 4 5 4H7ZM5 10V20H19V10H5ZM12 17L7 12L8.41 10.59L12 14.17L15.59 10.59L17 12L12 17Z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl mb-2">
+              National STEM Racing Championship
+            </h3>
+            <p class="text-gray-600 text-sm mb-4">2023 • Indianapolis, IN</p>
+            <p class="text-sm text-gray-600 mb-4">
+              Claimed first place in the premier STEM racing event, competing
+              against 47 teams from across the nation.
+            </p>
+            <div class="flex items-center text-sm text-primary">
+              <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                />
+              </svg>
+              Overall Champions
+            </div>
+          </div>
+          <div class="card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="badge">Innovation Award</span>
+              <svg
+                class="w-4 h-4 text-secondary"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9 21C5.69 21 3 18.31 3 15S5.69 9 9 9C10.66 9 12.14 9.69 13.22 10.78L12 12L16.5 16.5L21 12L19.78 10.78C18.69 9.69 17.21 9 15.5 9C11.91 9 9 11.91 9 15.5S11.91 22 15.5 22C17.21 22 18.69 21.31 19.78 20.22L21 21.5C19.14 23.36 16.66 24.5 13.89 24.5C10.25 24.5 7.11 22.64 5.61 19.78C4.11 16.92 4.61 13.58 6.89 11.31C9.17 9.03 12.51 8.53 15.37 10.03C18.23 11.53 20.09 14.67 20.09 18.31C20.09 21.95 17.23 25.09 13.59 25.09C9.95 25.09 6.81 22.23 6.81 18.59S9.67 12.09 13.31 12.09C14.92 12.09 16.4 12.78 17.47 13.85L16.25 15.07C15.58 14.4 14.66 14 13.65 14C11.46 14 9.69 15.77 9.69 17.96S11.46 21.92 13.65 21.92C15.84 21.92 17.61 20.15 17.61 17.96C17.61 16.95 17.21 16.03 16.54 15.36L15.32 16.58C15.99 17.25 16.39 18.17 16.39 19.18C16.39 21.37 14.62 23.14 12.43 23.14S8.47 21.37 8.47 19.18 10.24 15.22 12.43 15.22C13.44 15.22 14.36 15.62 15.03 16.29L16.25 15.07C15.18 14 14.2 13.31 12.59 13.31C9.95 13.31 7.81 15.45 7.81 18.09S9.95 22.87 12.59 22.87C15.23 22.87 17.37 20.73 17.37 18.09C17.37 15.45 15.23 13.31 12.59 13.31Z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl mb-2">Regional Tech Challenge</h3>
+            <p class="text-gray-600 text-sm mb-4">2023 • Austin, TX</p>
+            <p class="text-sm text-gray-600 mb-4">
+              Recognized for outstanding technical innovation with our custom
+              aerodynamics package and sensor integration.
+            </p>
+            <div class="flex items-center text-sm text-secondary">
+              <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z"
+                />
+              </svg>
+              Best Innovation
+            </div>
+          </div>
+          <div class="card">
+            <div class="flex items-center justify-between mb-2">
+              <span class="badge">2nd Place</span>
+              <svg
+                class="w-4 h-4 text-primary"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M7 4V2C7 1.45 7.45 1 8 1S9 1.45 9 2V4H15V2C15 1.45 15.45 1 16 1S17 1.45 17 2V4H19C20.1 4 21 4.9 21 6V20C21 21.1 20.1 22 19 22H5C3.9 22 3 21.1 3 20V6C3 4.9 3.9 4 5 4H7ZM5 10V20H19V10H5ZM12 17L7 12L8.41 10.59L12 14.17L15.59 10.59L17 12L12 17Z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl mb-2">International STEM Expo</h3>
+            <p class="text-gray-600 text-sm mb-4">2022 • Detroit, MI</p>
+            <p class="text-sm text-gray-600 mb-4">
+              Secured second place in global competition featuring teams from 23
+              countries, showcasing American STEM excellence.
+            </p>
+            <div class="flex items-center text-sm text-primary">
+              <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M7 4V2C7 1.45 7.45 1 8 1S9 1.45 9 2V4H15V2C15 1.45 15.45 1 16 1S17 1.45 17 2V4H19C20.1 4 21 4.9 21 6V20C21 21.1 20.1 22 19 22H5C3.9 22 3 21.1 3 20V6C3 4.9 3.9 4 5 4H7ZM5 10V20H19V10H5ZM12 17L7 12L8.41 10.59L12 14.17L15.59 10.59L17 12L12 17Z"
+                />
+              </svg>
+              International Recognition
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <h2
+            class="font-heading font-bold text-3xl md:text-4xl text-black mb-6"
+          >
+            Meet Team Fus1on
+          </h2>
+          <p class="text-lg text-gray-600">
+            Our team consists of 12 dedicated members: 6 core engineers and
+            designers who lead our technical development, and 6 supporters who
+            handle operations, marketing, and logistics. Together, we form a
+            complete racing organization.
+          </p>
+        </div>
+
+        <!-- Core Team -->
+        <div class="mb-16">
+          <h3
+            class="font-heading font-bold text-2xl text-black text-center mb-8"
+          >
+            Core Engineering Team
+          </h3>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_4484206_238.jpg-FBAIfByLDirhSBal6jD7uYVJ9kKjLS.jpeg"
+                alt="Minghao (David) Li"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-primary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Minghao (David) Li</h4>
+              <p class="text-gray-600 text-sm mb-4">Sponsorship & Marketing</p>
+              <p class="text-sm text-gray-600">
+                Develops sponsor relationships, manages brand partnerships, and
+                coordinates marketing initiatives to support team funding.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_8078173_539.jpg-ErPPiTVZHMiIhwOO8vDNs0fhg0W1qW.jpeg"
+                alt="David Cai"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-primary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">David Cai</h4>
+              <p class="text-gray-600 text-sm mb-4">Resource Manager</p>
+              <p class="text-sm text-gray-600">
+                Manages team resources, coordinates equipment procurement, and
+                ensures optimal allocation of materials and tools.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_6715328_863.jpg-zWUJCQJYaTeaxNrTMkmqoIipNiIH87.jpeg"
+                alt="Morgan Cui"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-primary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Morgan Cui</h4>
+              <p class="text-gray-600 text-sm mb-4">Graphic Designer</p>
+              <p class="text-sm text-gray-600">
+                Creates visual content, designs team branding materials, and
+                develops graphics for marketing and presentations.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_7488442_987.jpg-p3QwyWApMj98oocjgjevwxmxNeJ24M.jpeg"
+                alt="Hubert Li"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-primary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Hubert Li</h4>
+              <p class="text-gray-600 text-sm mb-4">Manufacturing Engineer</p>
+              <p class="text-sm text-gray-600">
+                Oversees manufacturing processes, optimizes production
+                workflows, and ensures quality control in vehicle assembly.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_4263717_512.jpg-mI8jxTzquOMgCeEjIzf1tfcHL7Yblq.jpeg"
+                alt="Noam Felice"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-primary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Noam Felice</h4>
+              <p class="text-gray-600 text-sm mb-4">Car Designer</p>
+              <p class="text-sm text-gray-600">
+                Designs vehicle chassis, optimizes aerodynamic performance, and
+                creates innovative solutions for racing efficiency.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_4449602_487.jpg-YC6T0Aws3PmjxsrFLhxAj4bHqTmOII.jpeg"
+                alt="Aiden Marzouk"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-primary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Aiden Marzouk</h4>
+              <p class="text-gray-600 text-sm mb-4">Team Manager</p>
+              <p class="text-sm text-gray-600">
+                Leads team operations, coordinates project timelines, and
+                ensures effective communication across all team functions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support Team -->
+        <div>
+          <h3
+            class="font-heading font-bold text-2xl text-black text-center mb-8"
+          >
+            Support Team
+          </h3>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_4745635_277.jpg-71he76cvPTwvhR25sJtrg0Ai7W1zvZ.jpeg"
+                alt="Noah Cheren"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-secondary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Noah Cheren</h4>
+              <p class="text-gray-600 text-sm mb-4">Support Member</p>
+              <p class="text-sm text-gray-600">
+                Assists with sponsorship and marketing initiatives.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_6474773_17.jpg-kronMsxk3zW4oWM3ysIr7jqoFs5NJL.jpeg"
+                alt="Maya Rotter"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-secondary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Maya Rotter</h4>
+              <p class="text-gray-600 text-sm mb-4">Support Member</p>
+              <p class="text-sm text-gray-600">
+                Supports graphic design and visual content creation.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_5264591_110.jpg-m2Tiq7AjAhLfKyRCO52SvFy7HV0UAb.jpeg"
+                alt="Micah Gless"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-secondary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Micah Gless</h4>
+              <p class="text-gray-600 text-sm mb-4">Support Member</p>
+              <p class="text-sm text-gray-600">
+                Assists with vehicle development and design optimization.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_7490239_759.jpg-O3yPUiFD3sC09WJHwAa7bIKyJF8xRs.jpeg"
+                alt="Jasper Jia"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-secondary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Jasper Jia</h4>
+              <p class="text-gray-600 text-sm mb-4">Support Member</p>
+              <p class="text-sm text-gray-600">
+                Supports manufacturing and production processes.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_5058756_720.jpg-GyDQEJWPWUXOj6KLTp37xYZSZgwFJk.jpeg"
+                alt="Dolce Duan"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-secondary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Dolce Duan</h4>
+              <p class="text-gray-600 text-sm mb-4">Support Member</p>
+              <p class="text-sm text-gray-600">
+                Assists with team coordination and project management.
+              </p>
+            </div>
+            <div class="card text-center">
+              <img
+                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/large_user_5668128_707.jpg-wvm8KegtdntLffrGkd2v1VG3xifco7.jpeg"
+                alt="Eden Fuchs"
+                class="w-20 h-20 rounded-full mx-auto mb-4 object-cover border-2 border-secondary/20"
+              />
+              <h4 class="font-heading text-lg mb-2">Eden Fuchs</h4>
+              <p class="text-gray-600 text-sm mb-4">Support Member</p>
+              <p class="text-sm text-gray-600">
+                Supports resource management and equipment coordination.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sponsorship Section -->
+    <section id="sponsors" class="py-20">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center mb-16">
+          <span class="badge mb-6">STEM Racing Legacy Team</span>
+          <h1
+            class="font-heading font-bold text-4xl md:text-6xl lg:text-7xl text-black mb-6"
+          >
+            Partner with Innovation Leaders
+          </h1>
+          <p
+            class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed"
+          >
+            Join leading companies in supporting the future of STEM education.
+            Your sponsorship helps us continue our mission of inspiring young
+            engineers and advancing technological innovation. Even though
+            competitions have ended, our educational impact and community
+            outreach continue to grow.
+          </p>
+        </div>
+
+        <!-- Sponsorship Tiers -->
+        <div class="grid md:grid-cols-3 gap-8 mb-16">
+          <div class="card">
+            <div class="text-center">
+              <span class="badge mb-4">Title Sponsor</span>
+              <h3 class="font-heading text-2xl mb-2">$10,000+</h3>
+              <p class="text-gray-600 text-sm mb-6">
+                Maximum visibility and partnership
+              </p>
+              <div class="space-y-3 text-left">
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">
+                    Logo prominently featured on all materials
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">
+                    Dedicated social media campaigns
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">
+                    Speaking opportunities at events
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">
+                    Custom partnership opportunities
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="text-center">
+              <span class="badge mb-4">Major Sponsor</span>
+              <h3 class="font-heading text-2xl mb-2">$5,000+</h3>
+              <p class="text-gray-600 text-sm mb-6">
+                Significant brand exposure
+              </p>
+              <div class="space-y-3 text-left">
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-secondary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">
+                    Logo on team materials and website
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-secondary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">Social media recognition</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-secondary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">
+                    Event networking opportunities
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-secondary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">
+                    Quarterly progress reports
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="text-center">
+              <span class="badge mb-4">Supporting Sponsor</span>
+              <h3 class="font-heading text-2xl mb-2">$1,000+</h3>
+              <p class="text-gray-600 text-sm mb-6">Community partnership</p>
+              <div class="space-y-3 text-left">
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">
+                    Logo on website and materials
+                  </p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">Social media mentions</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">Annual impact report</p>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <svg
+                    class="w-5 h-5 text-primary mt-0.5 flex-shrink-0"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z"
+                    />
+                  </svg>
+                  <p class="text-sm text-gray-600">
+                    Community event invitations
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Impact Stats -->
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="card">
+            <h3 class="font-heading text-xl mb-4">
+              Why Sponsor Fus1on Racing?
+            </h3>
+            <div class="space-y-3">
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="text-sm text-gray-600">
+                  Association with proven STEM excellence and innovation
+                  leadership
+                </p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="text-sm text-gray-600">
+                  Brand visibility through our educational outreach programs
+                </p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="text-sm text-gray-600">
+                  Direct impact on inspiring future engineering talent
+                </p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="text-sm text-gray-600">
+                  Networking with industry leaders and educational institutions
+                </p>
+              </div>
+              <div class="flex items-start space-x-3">
+                <div
+                  class="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"
+                ></div>
+                <p class="text-sm text-gray-600">
+                  Support a team with championship-winning track record
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="font-heading text-xl mb-2">Our Continued Impact</h3>
+            <p class="text-gray-600 text-sm mb-6">
+              Connecting with the STEM community worldwide
+            </p>
+            <div class="grid grid-cols-2 gap-6 text-center">
+              <div>
+                <div class="text-2xl font-bold text-primary mb-1">
+                  12 Students
+                </div>
+                <div class="text-sm text-gray-600">Team Members Supported</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-primary mb-1">
+                  24+ Events
+                </div>
+                <div class="text-sm text-gray-600">STEM Workshops Annually</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-primary mb-1">
+                  200+ Youth
+                </div>
+                <div class="text-sm text-gray-600">Students Mentored</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-primary mb-1">
+                  5,000+ People
+                </div>
+                <div class="text-sm text-gray-600">Community Reach</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section id="social" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+          <h2
+            class="font-heading font-bold text-3xl md:text-4xl text-black mb-6"
+          >
+            Follow Our Journey
+          </h2>
+          <p class="text-lg text-gray-600">
+            Stay connected with Fus1on Racing through our social media channels.
+            Get behind-the-scenes content, technical insights, team updates, and
+            see how we're continuing to inspire the next generation of STEM
+            innovators.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <div class="card text-center">
+            <div
+              class="w-16 h-16 bg-gradient-to-br from-pink-500 to-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                />
+              </svg>
+            </div>
+            <h4 class="font-heading text-lg mb-2">Instagram</h4>
+            <p class="text-gray-600 text-sm mb-4">@fus1onracing</p>
+            <p class="text-sm text-gray-600 mb-4">
+              Behind-the-scenes content, team photos, and engineering highlights
+              from our workshop.
+            </p>
+            <a
+              href="https://instagram.com/fus1onracing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline text-sm"
+            >
+              Follow Us
+            </a>
+          </div>
+
+          <div class="card text-center">
+            <div
+              class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                />
+              </svg>
+            </div>
+            <h4 class="font-heading text-lg mb-2">Twitter</h4>
+            <p class="text-gray-600 text-sm mb-4">@fus1onracing</p>
+            <p class="text-sm text-gray-600 mb-4">
+              Real-time updates, technical discussions, and STEM education
+              advocacy.
+            </p>
+            <a
+              href="https://twitter.com/fus1onracing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline text-sm"
+            >
+              Follow Us
+            </a>
+          </div>
+
+          <div class="card text-center">
+            <div
+              class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center mx-auto mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                />
+              </svg>
+            </div>
+            <h4 class="font-heading text-lg mb-2">YouTube</h4>
+            <p class="text-gray-600 text-sm mb-4">Fus1on Racing</p>
+            <p class="text-sm text-gray-600 mb-4">
+              In-depth technical videos, competition footage, and educational
+              STEM content.
+            </p>
+            <a
+              href="https://youtube.com/@fus1onracing"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline text-sm"
+            >
+              Subscribe
+            </a>
+          </div>
+
+          <div class="card text-center">
+            <div
+              class="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl flex items-center justify-center mx-auto mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                />
+              </svg>
+            </div>
+            <h4 class="font-heading text-lg mb-2">Facebook</h4>
+            <p class="text-gray-600 text-sm mb-4">Fus1on Racing Team</p>
+            <p class="text-sm text-gray-600 mb-4">
+              Community updates, event announcements, and connecting with STEM
+              enthusiasts.
+            </p>
+            <a
+              href="https://facebook.com/fus1onracingteam"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline text-sm"
+            >
+              Like Page
+            </a>
+          </div>
+        </div>
+
+        <!-- Social Media Stats -->
+        <div class="max-w-4xl mx-auto">
+          <div class="card">
+            <div class="text-center">
+              <h3 class="font-heading text-xl mb-2">Our Social Impact</h3>
+              <p class="text-gray-600 text-sm mb-6">
+                Connecting with the STEM community worldwide
+              </p>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div>
+                  <div class="text-2xl font-bold text-primary mb-1">2.5K+</div>
+                  <div class="text-sm text-gray-600">Instagram Followers</div>
+                </div>
+                <div>
+                  <div class="text-2xl font-bold text-primary mb-1">1.8K+</div>
+                  <div class="text-sm text-gray-600">Twitter Followers</div>
+                </div>
+                <div>
+                  <div class="text-2xl font-bold text-primary mb-1">3.2K+</div>
+                  <div class="text-sm text-gray-600">YouTube Subscribers</div>
+                </div>
+                <div>
+                  <div class="text-2xl font-bold text-primary mb-1">1.5K+</div>
+                  <div class="text-sm text-gray-600">Facebook Likes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center">
+          <h2
+            class="font-heading font-bold text-3xl md:text-4xl text-black mb-6"
+          >
+            Ready to Join Our Mission?
+          </h2>
+          <p class="text-lg text-gray-600 mb-12">
+            Whether you're interested in sponsorship opportunities, educational
+            partnerships, mentorship programs, or want to learn more about our
+            STEM initiatives, we'd love to connect with you.
+          </p>
+          <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="card text-center">
+              <svg
+                class="w-8 h-8 text-primary mx-auto mb-3"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"
+                />
+              </svg>
+              <h3 class="font-heading font-semibold mb-2">Email Us</h3>
+              <p class="text-sm text-gray-600">team@fus1onracing.com</p>
+            </div>
+            <div class="card text-center">
+              <svg
+                class="w-8 h-8 text-primary mx-auto mb-3"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+                />
+              </svg>
+              <h3 class="font-heading font-semibold mb-2">Call Us</h3>
+              <p class="text-sm text-gray-600">(555) 123-RACE</p>
+            </div>
+            <div class="card text-center">
+              <svg
+                class="w-8 h-8 text-primary mx-auto mb-3"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                />
+              </svg>
+              <h3 class="font-heading font-semibold mb-2">Visit Us</h3>
+              <p class="text-sm text-gray-600">STEM Center, Innovation Lab</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="mailto:team@fus1onracing.com" class="btn-secondary">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"
+                />
+              </svg>
+              Contact for Sponsorship
+            </a>
+            <a href="mailto:team@fus1onracing.com" class="btn-outline">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M16 4C18.2 4 20 5.8 20 8S18.2 12 16 12 12 10.2 12 8 13.8 4 16 4M16 14C20.4 14 24 15.8 24 18V20H8V18C8 15.8 11.6 14 16 14M8 4C10.2 4 12 5.8 12 8S10.2 12 8 12 4 10.2 4 8 5.8 4 8 4M8 14C12.4 14 16 15.8 16 18V20H0V18C0 15.8 3.6 14 8 14Z"
+                />
+              </svg>
+              Educational Partnerships
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-white py-12">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="flex items-center space-x-2 mb-4 md:mb-0">
+            <div
+              class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-5 h-5 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+            </div>
+            <span class="font-heading font-bold text-xl text-black"
+              >fus1on racing</span
+            >
+          </div>
+          <div class="flex space-x-6 text-sm text-gray-600">
+            <a href="#about" class="hover:text-black transition-colors"
+              >About</a
+            >
+            <a href="#history" class="hover:text-black transition-colors"
+              >History</a
+            >
+            <a href="#team" class="hover:text-black transition-colors">Team</a>
+            <a href="#sponsors" class="hover:text-black transition-colors"
+              >Sponsors</a
+            >
+            <a href="#social" class="hover:text-black transition-colors"
+              >Social</a
+            >
+            <a href="#contact" class="hover:text-black transition-colors"
+              >Contact</a
+            >
+          </div>
+        </div>
+        <div class="mt-6 flex justify-center space-x-6">
+          <a
+            href="https://instagram.com/fus1onracing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-600 hover:text-primary transition-colors"
+          >
+            <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://twitter.com/fus1onracing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-600 hover:text-primary transition-colors"
+          >
+            <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://youtube.com/@fus1onracing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-600 hover:text-primary transition-colors"
+          >
+            <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://facebook.com/fus1onracingteam"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-600 hover:text-primary transition-colors"
+          >
+            <svg class="social-icon" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+              />
+            </svg>
+          </a>
+        </div>
+        <div class="mt-6 text-center">
+          <p class="text-sm text-gray-600">
+            © 2024 Fus1on Racing. All rights reserved. Inspiring the future of
+            STEM education.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
